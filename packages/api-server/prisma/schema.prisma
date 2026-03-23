@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  steamId   String?  @unique
+  level     Int      @default(1)
+  gold      Int      @default(1000)
+  diamond   Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  pets      Pet[]
+  inventory InventoryItem[]
+}
+
+model PetTemplate {
+  id        String   @id @default(uuid())
+  name      String
+  element   String
+  baseHp    Int
+  baseMp    Int
+  baseAtk   Int
+  baseDef   Int
+  baseSpd   Int
+  modelPath String?
+  createdAt DateTime @default(now())
+
+  pets Pet[]
+}
+
+model Pet {
+  id         String      @id @default(uuid())
+  owner      User        @relation(fields: [ownerId], references: [id])
+  ownerId    String
+  template   PetTemplate @relation(fields: [templateId], references: [id])
+  templateId String
+  nickname   String
+  level      Int         @default(1)
+  exp        Int         @default(0)
+  hp         Int
+  mp         Int
+  attack     Int
+  defense    Int
+  speed      Int
+  skillIds   String[]
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+}
+
+model ItemTemplate {
+  id          String          @id @default(uuid())
+  name        String
+  description String
+  type        String
+  rarity      String
+  effect      Json?
+
+  items InventoryItem[]
+}
+
+model InventoryItem {
+  id         String       @id @default(uuid())
+  owner      User         @relation(fields: [ownerId], references: [id])
+  ownerId    String
+  template   ItemTemplate @relation(fields: [templateId], references: [id])
+  templateId String
+  quantity   Int          @default(1)
+
+  @@unique([ownerId, templateId])
+}

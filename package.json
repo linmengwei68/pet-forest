@@ -1,0 +1,21 @@
+{
+  "name": "pet-forest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "3D Turn-based Multiplayer Pet Battle Game",
+  "scripts": {
+    "dev:game": "pnpm --filter game-server dev",
+    "dev:api": "pnpm --filter api-server dev",
+    "dev:client": "pnpm --filter client dev",
+    "build:shared": "pnpm --filter shared build",
+    "build:game": "pnpm --filter game-server build",
+    "build:api": "pnpm --filter api-server build",
+    "build:client": "pnpm --filter client build",
+    "build": "pnpm -r build",
+    "dev": "concurrently \"pnpm dev:game\" \"pnpm dev:api\" \"pnpm dev:client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  }
+}
